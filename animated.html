@@ -464,7 +464,7 @@ function startTransform(n2){if(n2===curMode||TR.ph>0||P.dead)return;if(!suitOn){
 function updateChipUI(){for(var i=0;i<chipEls.length;i++)chipEls[i].className='chip mchip'+(i===curMode?' on':'');}
 function updTR(dt){if(TR.ph===0)return;TR.t+=dt;var pr=TR.t/TR.dur;
 camShake=Math.max(camShake,.08);setGlow(1+pr*1.2);
-var a=GT*9;spawnHex(P.pos.x+Math.cos(a)*(2.6-pr*1.4),P.pos.y+.3+pr*2.6,P.pos.z+Math.sin(a)*(2.6-pr*1.4),-Math.cos(a+1.57)*3,2.2,-Math.sin(a+1.57)*3,pr<.5?0xbfeaff:MODES[TR.target].col,.65,.5,0);
+var a=GT*9;spawnHex(P.pos.x+Math.cos(a)*(2.6-pr*1.4),P.pos.y+.3+pr*2.6,P.pos.z+Math.sin(a)*(2.6-pr*1.4),-Math.cos(a+1.57)*3,2.2,-Math.sin(a+1.57)*3,pr<.5?0xbfeaff:MODES[TR.target].c,.65,.5,0);
 if(Math.random()<.6)spawnHex(P.pos.x+rnd(-1.4,1.4),P.pos.y+rnd(0,3),P.pos.z+rnd(-1.4,1.4),rnd(-.6,.6),rnd(1,2.5),rnd(-.6,.6),0x59d8ff,.55,.6,0);
 if(TR.t>=TR.dur){TR.ph=0;curMode=TR.target;setGlow(0);applyMode();S.sTurboOn();flashFX(.7);camShake=.5;ringFX(P.pos.x,hgt(P.pos.x,P.pos.z)+.3,P.pos.z,MODES[curMode].c,TRQ.quick?7:12);burst(P.pos.x,P.pos.y+1.5,P.pos.z,30,MODES[curMode].c,9,.8,.7,-2);cpEl.textContent=MODES[curMode].n+' MODE';cpEl.style.opacity=1;setTimeout(function(){cpEl.style.opacity=0;},1200);saveGame();}}
 function applyMode(){var c=MODES[curMode].c;
