@@ -630,6 +630,7 @@ keyJoy();mvP(dt);animRig(dt);
 updParts(dt);updProjs(dt);updZones(dt);updEnemies(dt);updGT(dt);updSuit(dt);updSteel(dt);updMats();
 if(TP.on&&!P.dead)spawnAura();
 if(SH.on&&!P.dead&&Math.random()<.3)spawnP(P.pos.x+rnd(-.7,.7),P.pos.y+rnd(.2,2.6),P.pos.z+rnd(-.7,.7),rnd(-.5,.5),rnd(.4,1.2),rnd(-.5,.5),0xbfeaff,.5,.5,0);
+if(ATK.cd>0)ATK.cd-=dt;
 if(P.dmgT>0)P.dmgT-=dt;else if(P.hp<100&&!P.dead)P.hp=Math.min(100,P.hp+2.5*dt);
 if(!FLY.on&&GTGO.ch<=0)P.chi=Math.min(100,P.chi+10*dt);
 if(P.dead){P.deadT+=dt;if(P.deadT>2.4){P.dead=false;P.hp=100;var sx2=STL.g.position.x+1.6,sz2=STL.g.position.z;P.pos.set(sx2,hgt(sx2,sz2)+.5,sz2);P.vel.set(0,0,0);cpEl.style.opacity=0;}}
