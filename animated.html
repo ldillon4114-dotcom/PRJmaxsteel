@@ -584,8 +584,8 @@ if(!eyeBase.length)for(i=0;i<eyeMats.length;i++)eyeBase.push(eyeMats[i].color.ge
 for(i=0;i<eyeMats.length;i++)eyeMats[i].color.setHex(v>0?0xeaffff:eyeBase[i]);}
 var $=function(id){return document.getElementById(id)};
 $('mapsB').addEventListener('click',function(e){e.stopPropagation();$('mapMenu').style.display='flex';S.sClick();});
-$('map0').addEventListener('click',function(){MAP.cur=0;mapSelUI();S.sClick();});
-$('map1').addEventListener('click',function(){MAP.cur=1;mapSelUI();S.sClick();});
+$('map0').addEventListener('click',function(){MAP.cur=0;mapSelUI();$('mapMenu').style.display='none';S.sClick();});
+$('map1').addEventListener('click',function(){MAP.cur=1;mapSelUI();$('mapMenu').style.display='none';S.sClick();});
 $('mapClose').addEventListener('click',function(){$('mapMenu').style.display='none';S.sClick();});
 function mapSelUI(){$('map0').className='mapOpt'+(MAP.cur===0?' on':'');$('map1').className='mapOpt'+(MAP.cur===1?' on':'');}
 mapSelUI();
