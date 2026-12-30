@@ -473,12 +473,6 @@ var PROJC=null;
 var ATK={cd:0,n:0},DASH={t:0,id:0,dx:0,dz:0},GTGO={cd:0,ch:0};
 var MB=[1,1.5,1,1.15,.85,1.1,1,1.2,1.6];
 var chipEls=document.querySelectorAll('.mchip');
-$('mapsB').addEventListener('click',function(e){e.stopPropagation();$('mapMenu').style.display='flex';S.sClick();});
-$('map0').addEventListener('click',function(){MAP.cur=0;mapSelUI();S.sClick();});
-$('map1').addEventListener('click',function(){MAP.cur=1;mapSelUI();S.sClick();});
-$('mapClose').addEventListener('click',function(){$('mapMenu').style.display='none';S.sClick();});
-function mapSelUI(){$('map0').className='mapOpt'+(MAP.cur===0?' on':'');$('map1').className='mapOpt'+(MAP.cur===1?' on':'');}
-mapSelUI();
 function fwd(){return {x:Math.sin(P.face),z:Math.cos(P.face)};}
 function dmgMult(){return MODES[curMode].mb*(TP.on?1.6:1);}
 function startTransform(n2){if(n2===curMode||TR.ph>0||P.dead)return;if(!suitOn){S.sNo();return;}TR.ph=1;TR.target=n2;TR.t=0;TR.dur=.55;S.sTransform();camShake=.2;flashFX(TRQ.quick?.4:.25);}
@@ -589,6 +583,12 @@ for(i=0;i<coreMats.length;i++)coreMats[i].emissiveIntensity=1.6+v*1.1;
 if(!eyeBase.length)for(i=0;i<eyeMats.length;i++)eyeBase.push(eyeMats[i].color.getHex());
 for(i=0;i<eyeMats.length;i++)eyeMats[i].color.setHex(v>0?0xeaffff:eyeBase[i]);}
 var $=function(id){return document.getElementById(id)};
+$('mapsB').addEventListener('click',function(e){e.stopPropagation();$('mapMenu').style.display='flex';S.sClick();});
+$('map0').addEventListener('click',function(){MAP.cur=0;mapSelUI();S.sClick();});
+$('map1').addEventListener('click',function(){MAP.cur=1;mapSelUI();S.sClick();});
+$('mapClose').addEventListener('click',function(){$('mapMenu').style.display='none';S.sClick();});
+function mapSelUI(){$('map0').className='mapOpt'+(MAP.cur===0?' on':'');$('map1').className='mapOpt'+(MAP.cur===1?' on':'');}
+mapSelUI();
 var hpF=$('hpF'),chiF=$('chiF'),killsEl=$('kills'),dayIndEl=$('dayInd'),vigEl=$('vig'),cpEl=$('cpMsg'),flashEl=$('flash'),floatsEl=$('floats'),suitBEl=$('suitB'),avaEl=$('avaB');
 if(location.search.indexOf('dbg')<0){var dbgEl=$('dbg');if(dbgEl)dbgEl.style.display='none';}
 var S={};
