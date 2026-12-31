@@ -34,7 +34,7 @@ canvas{display:block;touch-action:none}
 #pb3{right:36px;bottom:196px;border-color:#3fa9ff}
 #pb4{right:104px;bottom:216px;border-color:#3fa9ff}
 .tglb{position:absolute;right:12px;padding:4px 8px;border-radius:8px;font-size:9px;font-weight:800;letter-spacing:1px;color:#fff;background:rgba(10,16,30,.72);border:2px solid rgba(255,255,255,.3);z-index:6;pointer-events:auto;cursor:pointer}
-#glB{top:70px}#stB{top:100px}#blB{top:130px}#tqB{top:160px}
+#glB{top:70px}#stB{top:100px}#blB{top:130px}#tqB{top:160px}#sepB{top:190px}#retB{top:220px}
 .tglb.ton{border-color:#4fd2ff;color:#4fd2ff}
 .pbtn:active{transform:scale(.92)}
 #jumpB{position:fixed;right:26px;bottom:36px;width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.32);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;z-index:6;letter-spacing:1px;touch-action:none;pointer-events:auto;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
@@ -71,7 +71,7 @@ canvas{display:block;touch-action:none}
 </style></head><body><canvas id="gl"></canvas>
 <div id="rot"><div>ROTATE YOUR PHONE</div><div style="font-size:12px;margin-top:10px;color:#9fb6d8">turbo mode opens in landscape</div></div>
 <div id="load"><div class="orb oW"></div><div class="orb oE"></div><div class="orb oF"></div><div class="orb oA"></div><div id="ttl">MAX STEEL</div><div id="sub">ANIMATED SERIES</div><button id="play">BEGIN</button><button id="mapsB">MAPS</button><div id="mapMenu"><div id="mapT">SELECT MAP</div><div class="mapOpt" id="map0"><b>OPEN WORLD</b><span>ROAM, FIGHT GOONS, SURVIVE</span></div><div class="mapOpt" id="map1"><b>STEEL FACTORY</b><span>BOSS BATTLE: MILES DREDD</span></div><div id="mapClose">BACK</div></div><div id="loadTip"></div></div>
-<div id="hud"><div id="chips"></div><div id="hp"><div id="hpF"></div></div><div id="help"></div><div id="kills">GOONS: 0</div><div id="dayInd"></div><div id="chi"><div id="chiF"></div></div><div class="pbtn" id="pb1">ENERGY BLAST</div><div class="pbtn" id="pb2">PUNCH COMBO</div><div class="pbtn" id="pb3">TURBO KICK</div><div class="pbtn" id="pb4">DASH ATTACK</div><div id="avaB" class="off">GO<br>TURBO</div><div id="suitB">SUIT: ON</div><div id="glB" class="tglb">FLIGHT: OFF</div><div id="stB" class="tglb">STEALTH: OFF</div><div id="blB" class="tglb">TURBO POWER: OFF</div><div id="tqB" class="tglb">TRANS: LONG</div><div id="bossB"><div id="bossT">MILES DREDD</div><div id="bossW"><div id="bossF"></div></div></div><div id="jumpB">JUMP</div><div id="floats"></div><div id="cpMsg"></div><div id="dbg">TAP+DRAG NOW</div></div>
+<div id="hud"><div id="chips"></div><div id="hp"><div id="hpF"></div></div><div id="help"></div><div id="kills">GOONS: 0</div><div id="dayInd"></div><div id="chi"><div id="chiF"></div></div><div class="pbtn" id="pb1">ENERGY BLAST</div><div class="pbtn" id="pb2">PUNCH COMBO</div><div class="pbtn" id="pb3">TURBO KICK</div><div class="pbtn" id="pb4">DASH ATTACK</div><div id="avaB" class="off">GO<br>TURBO</div><div id="suitB">SUIT: ON</div><div id="glB" class="tglb">FLIGHT: OFF</div><div id="stB" class="tglb">STEALTH: OFF</div><div id="blB" class="tglb">TURBO POWER: OFF</div><div id="tqB" class="tglb">TRANS: LONG</div><div id="sepB" class="tglb">SEPARATE STEEL</div><div id="retB" class="tglb ton">STEEL: IN CHEST</div><div id="bossB"><div id="bossT">MILES DREDD</div><div id="bossW"><div id="bossF"></div></div></div><div id="jumpB">JUMP</div><div id="floats"></div><div id="cpMsg"></div><div id="dbg">TAP+DRAG NOW</div></div>
 <div id="flash"></div><div id="vig"></div><div id="stick"><div id="knob"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
 <script>
@@ -240,7 +240,7 @@ var alL=sline(.1,.66,.1,-.92,-.45,.23,u.lA.sh),alR=sline(.1,.66,.1,.92,-.45,.23,
 var thpL=spart(.54,.82,.54,-.4,-.48,0,u.lL.th),thpR=spart(.54,.82,.54,.4,-.48,0,u.rL.th);
 var llL=sline(.09,.62,.09,-.4,-.52,.29,u.lL.th),llR=sline(.09,.62,.09,.4,-.52,.29,u.rL.th);
 var btL=spart(.54,.3,.8,0,-.84,.12,u.lL.kn),btR=spart(.54,.3,.8,0,-.84,.12,u.rL.kn);
-var STL={g:new V.Group(),sepT:0,warn:0,alT:0,ph:0};
+var STL={g:new V.Group(),sepT:0,warn:0,alT:0,ph:0,out:0};
 (function(){var b=new V.Mesh(new V.CylinderGeometry(.24,.3,.42,8),new V.MeshLambertMaterial({color:0xdde4ec}));b.position.y=.1;STL.g.add(b);
 var dome=new V.Mesh(new V.SphereGeometry(.26,10,8),new V.MeshLambertMaterial({color:0xcfd8e2}));dome.position.y=.44;STL.g.add(dome);
 STL.eye=new V.Mesh(new V.BoxGeometry(.17,.1,.05),new V.MeshLambertMaterial({color:0x59d8ff,emissive:0x2aa8ff,emissiveIntensity:2}));STL.eye.position.set(0,.44,.25);STL.g.add(STL.eye);
@@ -702,17 +702,21 @@ camShake=Math.max(camShake,.18);saveGame();}
 suitBEl.addEventListener('pointerdown',function(e){e.stopPropagation();setSuit(!suitOn);});
 function updSuit(dt){if(!suitFading)return;suitT=clamp(suitT+(suitOn?dt:-dt)/.7,0,1);if(suitT===0||suitT===1)suitFading=false;
 if(Math.random()<.55)spawnP(P.pos.x+rnd(-.9,.9),P.pos.y+rnd(.3,2.7),P.pos.z+rnd(-.9,.9),rnd(-.7,.7),rnd(.4,1.7),rnd(-.7,.7),0x59d8ff,.55,.5,0);}
-function updSteel(dt){var sx=P.pos.x-Math.sin(P.face)*1.1-Math.cos(P.face)*1.7,sz=P.pos.z-Math.cos(P.face)*1.1+Math.sin(P.face)*1.7,sy=P.pos.y+2+Math.sin(GT*2.6)*.22;
-STL.g.position.x=L(STL.g.position.x,sx,Math.min(1,3*dt));STL.g.position.y=L(STL.g.position.y,sy,Math.min(1,3*dt));STL.g.position.z=L(STL.g.position.z,sz,Math.min(1,3*dt));
+function updSteel(dt){var sx,sy,sz;
+if(STL.out){sx=P.pos.x-Math.sin(P.face)*1.1-Math.cos(P.face)*1.7;sz=P.pos.z-Math.cos(P.face)*1.1+Math.sin(P.face)*1.7;sy=P.pos.y+2+Math.sin(GT*2.6)*.22;}
+else{sx=P.pos.x+Math.sin(P.face)*.36;sz=P.pos.z+Math.cos(P.face)*.36;sy=P.pos.y+1.5+Math.sin(GT*2.6)*.04;}
+STL.g.position.x=L(STL.g.position.x,sx,Math.min(1,(STL.out?3:2.2)*dt));STL.g.position.y=L(STL.g.position.y,sy,Math.min(1,(STL.out?3:2.2)*dt));STL.g.position.z=L(STL.g.position.z,sz,Math.min(1,(STL.out?3:2.2)*dt));
 STL.g.rotation.y=P.face;STL.ph+=dt;
 var ddx=STL.g.position.x-P.pos.x,ddz=STL.g.position.z-P.pos.z,sd=Math.sqrt(ddx*ddx+ddz*ddz);
-if(sd>20)STL.sepT+=dt;else STL.sepT=Math.max(0,STL.sepT-dt*2.2);
-STL.eye.material.emissive.setHex(STL.sepT>8?0xd02418:0x2aa8ff);
-if(STL.sepT>8){STL.alT-=dt;if(STL.alT<=0){STL.alT=1.6;S.sAlarm();}
-if(!STL.warn){STL.warn=1;cpEl.textContent='REUNITE WITH STEEL!';cpEl.style.opacity=1;}
+if(STL.out)STL.sepT+=dt;else STL.sepT=Math.max(0,STL.sepT-dt*2.2);
+STL.eye.material.emissive.setHex(STL.sepT>8?0xd02418:(STL.out?0xffa020:0x2aa8ff));
+var chaos=(STL.out?STL.sepT>6:sd>20);
+if(chaos){STL.alT-=dt;if(STL.alT<=0){STL.alT=STL.out?1.15:1.6;S.sAlarm();}
+if(!STL.warn){STL.warn=1;cpEl.textContent=STL.out?'TURBO ENERGY UNSTABLE! STEEL MUST GO BACK IN YOUR CHEST':'REUNITE WITH STEEL!';cpEl.style.opacity=1;}
 vigEl.style.opacity=.32+Math.sin(GT*10)*.18;
-P.chi=Math.max(0,P.chi-9*dt);P.hp=Math.max(1,P.hp-1.6*dt);
-if(Math.random()<.5)spawnP(P.pos.x+rnd(-.6,.6),P.pos.y+rnd(.4,2.8),P.pos.z+rnd(-.6,.6),rnd(-1.5,1.5),rnd(0,2),rnd(-1.5,1.5),0xff5030,.6,.4,0);}
+P.chi=Math.max(0,P.chi-9*dt);P.hp=Math.max(1,P.hp-(STL.out?2.2:1.6)*dt);
+if(Math.random()<.5)spawnP(P.pos.x+rnd(-.6,.6),P.pos.y+rnd(.4,2.8),P.pos.z+rnd(-.6,.6),rnd(-1.5,1.5),rnd(0,2),rnd(-1.5,1.5),0xff5030,.6,.4,0);
+if(STL.out&&Math.random()<.06){flashFX(.16);camShake=Math.max(camShake,.5);burst(P.pos.x,P.pos.y+1.6,P.pos.z,12,Math.random()<.5?0xff5030:0x59d8ff,8,.7,.7,-1);}}
 else if(STL.warn){STL.warn=0;cpEl.style.opacity=0;vigEl.style.opacity=0;}
 if(STL.sepT>20){STL.sepT=0;STL.warn=0;P.dead=true;P.deadT=0;setGlow(0);S.sExplode();camShake=1;flashFX(.9);
 burst(P.pos.x,P.pos.y+1.5,P.pos.z,60,0x59d8ff,13,.9,.9,-2);burst(P.pos.x,P.pos.y+1.5,P.pos.z,30,0xffffff,9,.8,.6,-2);burst(P.pos.x,P.pos.y+1.5,P.pos.z,20,0xff5030,8,.8,.8,-3);
@@ -731,6 +735,10 @@ S.sClick();saveGame();});}
 tglClick('glB',FLY,'FLIGHT');tglClick('stB',SH,'STEALTH');tglClick('blB',TP,'TURBO POWER');
 (function(){var ce=$('chips');ce.innerHTML='';var ces=[];for(var w=0;w<MODES.length;w++){var dc=document.createElement('div');dc.className='chip mchip';var hx=MODES[w].c.toString(16);while(hx.length<6)hx='0'+hx;dc.style.borderColor='#'+hx;dc.textContent=MODES[w].sn;(function(n2){var sx=0,sy=0;dc.addEventListener('pointerdown',function(e){e.stopPropagation();sx=e.clientX;sy=e.clientY;});dc.addEventListener('pointercancel',function(e){e.stopPropagation();});dc.addEventListener('pointerup',function(e){e.stopPropagation();if(Math.abs(e.clientX-sx)<14&&Math.abs(e.clientY-sy)<14)startTransform(n2);});})(w);ce.appendChild(dces=dc);ces.push(dc);}chipEls=ces;})();
 $('tqB').addEventListener('pointerdown',function(e){e.stopPropagation();TRQ.quick=!TRQ.quick;$('tqB').textContent='TRANS: '+(TRQ.quick?'QUICK':'LONG');S.sClick();saveGame();});
+function setSteelBtns(){var a=$('sepB'),b=$('retB');a.textContent=STL.out?'STEEL: OUT':'SEPARATE STEEL';b.textContent=STL.out?'STEEL TO CHEST':'STEEL: IN CHEST';a.className='tglb'+(STL.out?' ton':'');b.className='tglb'+(STL.out?'':' ton');}
+$('sepB').addEventListener('pointerdown',function(e){e.stopPropagation();if(!started||STL.out||!suitOn){if(started)S.sNo();return;}STL.out=1;S.sFly();var cx=P.pos.x+Math.sin(P.face)*.4,cz=P.pos.z+Math.cos(P.face)*.4;burst(cx,P.pos.y+1.5,cz,18,0x59d8ff,7,.7,.6,-1);camShake=.25;cpEl.textContent='STEEL SEPARATED';cpEl.style.opacity=1;setTimeout(function(){if(!STL.warn)cpEl.style.opacity=0;},1800);setSteelBtns();});
+$('retB').addEventListener('pointerdown',function(e){e.stopPropagation();if(!started||!STL.out){if(started)S.sNo();return;}STL.out=0;STL.sepT=0;STL.warn=0;cpEl.style.opacity=0;vigEl.style.opacity=0;S.sTurboOn();var cx=P.pos.x+Math.sin(P.face)*.4,cz=P.pos.z+Math.cos(P.face)*.4;burst(cx,P.pos.y+1.5,cz,26,0x59d8ff,8,.8,.7,-1);camShake=.3;setSteelBtns();saveGame();});
+setSteelBtns();
 addEventListener('keydown',function(e){if(!started)return;if(e.key==='c')startTransform((curMode+1)%9);if(e.key==='v'){TRQ.quick=!TRQ.quick;$('tqB').textContent='TRANS: '+(TRQ.quick?'QUICK':'LONG');saveGame();}});
 var stickPid=-1,camPid=-1,scx=0,scy=0,clx=0,cly=0;
 var PDC=0,STC=0,CAC=0,FPS=0,fC=0,fT=0,PC=0,MX=0,MY=0,PV=0;
@@ -783,7 +791,7 @@ function updHUD(){var bb=$('bossB');if(bb){if(BOSS&&!BOSS.dead){bb.style.display
 function saveGame(){try{localStorage.setItem('ms_save_a',JSON.stringify({kills:KILLS,suit:suitOn,fl:FLY.on,sh:SH.on,tp:TP.on,md:curMode,tq:TRQ.quick,mp:MAP.cur}));}catch(e){}}
 var KILLS=0;
 (function(){try{var sv=JSON.parse(localStorage.getItem('ms_save_a')||'{}');if(sv.kills)KILLS=sv.kills;killsEl.textContent='GOONS: '+KILLS;if(sv.suit!==undefined&&sv.suit!==suitOn)setSuit(sv.suit);if(sv.fl){FLY.on=true;setTgl('glB',FLY,'FLIGHT',true);}if(sv.sh){SH.on=true;setTgl('stB',SH,'STEALTH',true);}if(sv.tp){TP.on=true;setTgl('blB',TP,'TURBO POWER',true);}if(sv.mp!==undefined)MAP.cur=sv.mp;if(sv.tq){TRQ.quick=true;$('tqB').textContent='TRANS: QUICK';}curMode=Math.min(sv.md||0,MODES.length-1);applyMode();}catch(e){}})();
-var TIPS=['scroll the chips on top: 41 turbo modes','MAPS on the menu: open world or the steel factory boss','tap a chip to transform into that mode','each mode has its own 4 moves','TRANS toggles long or quick transformations','GO TURBO when your energy bar is full','dont stray too far from steel'];
+var TIPS=['scroll the chips on top: 41 turbo modes','MAPS on the menu: open world or the steel factory boss','tap a chip to transform into that mode','each mode has its own 4 moves','TRANS toggles long or quick transformations','GO TURBO when your energy bar is full','separate steel from your chest with the button. apart too long and the turbo energy goes unstable. only steel returning calms it'];
 var tipI=0;setInterval(function(){var t=$('loadTip');if(t)t.textContent=TIPS[tipI++%TIPS.length];},2600);
 $('load').addEventListener('pointerdown',function(e){A();if((e.target.id||'')!=='play'&&!started)startMenuMusic();});
 $('play').addEventListener('click',function(){A();if(ac&&ac.state==='suspended')ac.resume();S.sClick();
