@@ -320,7 +320,7 @@ var pudCam=new V.PerspectiveCamera(58,1,.1,1400);
 var pudTM=new V.Matrix4(),pudBias=new V.Matrix4();pudBias.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
 function addPud(x,z){var y=hgt(x,z);var g3=new V.CircleGeometry(rnd(2.4,3.8),18);g3.rotateX(-Math.PI/2);
 var m=new V.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{tMap:{value:PUDRT.texture},uTM:{value:pudTM},uT:{value:0},uA:{value:0}},
-vertexShader:'varying vec4 vPU;void main(){vPU=uTM*modelMatrix*vec4(position,1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+vertexShader:'uniform mat4 uTM;varying vec4 vPU;void main(){vPU=uTM*modelMatrix*vec4(position,1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
 fragmentShader:'uniform sampler2D tMap;uniform float uT,uA;varying vec4 vPU;void main(){if(vPU.w<=0.)discard;vec2 uv=vPU.xy/vPU.w*.5+.5;uv+=vec2(sin(uT*2.1+vPU.w*26.)*.0035,cos(uT*1.6+vPU.w*31.)*.0035);vec3 rf=texture2D(tMap,uv).rgb;vec3 bs=vec3(.10,.14,.18);gl_FragColor=vec4(mix(bs,rf,.82),uA);}'});
 var msh=new V.Mesh(g3,m);msh.position.set(x,y+.07,z);msh.renderOrder=3;msh.visible=false;scene.add(msh);PUDDLES.push({m:msh,u:m,ph:rnd(0,10),a:0});}
 addPud(8,196);addPud(112,44);addPud(48,4);addPud(-102,-94);addPud(80,110);
