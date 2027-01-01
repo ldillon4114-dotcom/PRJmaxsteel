@@ -275,6 +275,7 @@ addFlag(CX+Math.cos(.5)*15,CZ+Math.sin(.5)*15,.5);addFlag(CX+Math.cos(2.6)*15,CZ
 addSearch(134,44);addSearch(-8,186);addSearch(-110,-106);
 /* rain */
 var RAIN={on:false,t:0,next:8,fade:0,after:0};
+if(/[?&]rain=1/.test(location.search)){RAIN.next=.3;RAIN.after=1;}
 var RN=320,rainPos=new Float32Array(RN*3),rainV=[];
 for(var i2=0;i2<RN;i2++){rainPos[i2*3]=rnd(-26,26);rainPos[i2*3+1]=rnd(0,34);rainPos[i2*3+2]=rnd(-26,26);rainV.push(rnd(26,38));}
 var rainGeo=new V.BufferGeometry();rainGeo.setAttribute('position',new V.BufferAttribute(rainPos,3));
